@@ -14,12 +14,10 @@ Render these strings exactly, with no substitutions, translations, line addition
 2. Step 1: `1 安装 Skill`
 3. Step 2: `2 调用 $codex-task-closeout`
 4. Step 3: `3 新会话读取 HANDOFF`
-5. First file-box label: `SKILL`
-6. Final file-box label: `HANDOFF`
 
 ## Composition and type hierarchy
 
-Place the title, left aligned, in the upper 18%; it is the largest text. Below it, arrange three numbered steps in a clear top-to-bottom list with generous vertical gaps. Step 1 begins beside a flat rounded file box labelled SKILL. Step 2 sits at the next relay stop with its exact invocation text as the central focus. Step 3 ends beside a flat rounded file box labelled HANDOFF, visually suggesting a new session without drawing a device or interface. Connect all three steps with one thin `#0071e3` relay line, descending continuously from the SKILL box to the invocation and then to HANDOFF. Step text is medium dark Chinese text; the blue numerals are smaller accents. Keep the bottom open and the box labels secondary to the steps.
+Place the title, left aligned, in the upper 18%; it is the largest text. Below it, arrange three flat rounded file boxes in a clear top-to-bottom sequence with generous vertical gaps. Each box carries exactly one numbered step in this order: `1 安装 Skill`, `2 调用 $codex-task-closeout`, `3 新会话读取 HANDOFF`. Connect all three boxes with one thin `#0071e3` relay line, descending continuously. The three boxes and one line are the only series-recognition motif. Step text is medium dark Chinese text; the blue numerals are smaller accents. Keep the bottom open; do not add labels beyond the three step texts.
 
 ## Negative constraints
 

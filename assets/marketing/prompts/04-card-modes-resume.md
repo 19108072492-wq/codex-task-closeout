@@ -15,11 +15,10 @@ Render these strings exactly, with no substitutions, translations, line addition
 3. Mode label: `reflect / learn`
 4. Mode label: `full-closeout`
 5. Resume statement: `Resume 先核验，再继续`
-6. Flow-node labels: `checkpoint`, `handoff`, `reflect`, `learn`, `full-closeout`, `Resume`
 
 ## Composition and type hierarchy
 
-Place the title, left aligned, in the upper 17%; it is the largest text. In the center, show a single thin `#0071e3` relay line flowing through five small, evenly spaced flat rounded flow nodes in this exact order: checkpoint, handoff, reflect, learn, full-closeout. Group the first two with the medium label `checkpoint / handoff`, the next two with `reflect / learn`, and the fifth with `full-closeout`; keep all visible labels exact and non-overlapping. Curve the line down and back through a larger flat rounded Resume gate labelled `Resume`, then set the medium statement `Resume 先核验，再继续` beneath or beside that gate. Add one tiny ember `#b64400` interruption marker immediately before the Resume gate, with no text, to signify a stale claim being checked before continuation. Keep the flow open, thin, and legible; do not use arrows made from icons.
+Place the title, left aligned, in the upper 17%; it is the largest text. In the center, arrange three flat rounded file boxes in sequence, each carrying exactly one medium label in this order: `checkpoint / handoff`, `reflect / learn`, `full-closeout`. Connect the three boxes with one thin `#0071e3` relay line, then curve it down and back into a larger flat rounded Resume gate; the gate has no label. The three boxes and one line are the only series-recognition motif. Set the medium statement `Resume 先核验，再继续` beneath or beside the gate. Add one tiny ember `#b64400` interruption marker immediately before the Resume gate, with no text, to signify a stale claim being checked before continuation. Keep the flow open, thin, and legible; do not use arrows made from icons.
 
 ## Negative constraints
 
