@@ -8,11 +8,19 @@
 
 `codex-task-closeout` 是一个开源 Codex Skill。它用三个边界清楚的 Markdown 产物，保存可恢复的状态、证据支持的纠错，以及去重后的经验候选。GitHub 仓库入口在本文末的仓库结构一节。
 
+<p align="center">
+  <img src="assets/marketing/01-poster-long-task.png" alt="Codex Task Closeout：长任务不必每次从头开始" width="720">
+</p>
+
 ## 为什么需要它
 
 长任务最容易丢失的不是一段文字，而是可恢复上下文：旧测试结果可能被当成当前事实，用户的需求变化可能和错误混在一起，临时项目状态也可能被写进长期记忆。
 
 这个 Skill 先检查当前能看到的证据，再按边界生成所需产物。它不会假装看到了已经丢失的上下文；对于长期记忆，模糊或条件性的说法只允许形成提案，不能静默写入。
+
+<p align="center">
+  <img src="assets/marketing/02-card-problem.png" alt="长任务变乱的原因：跨天断档、状态过期、重复踩坑" width="720">
+</p>
 
 ## 使用前后
 
@@ -31,6 +39,10 @@
 | [`LESSONS.md`](skills/codex-task-closeout/assets/LESSONS.template.md) | 去重后的可复用规则与候选 | 临时路径、一次性要求、详细事故叙述 |
 
 核心原则：**状态保存事实，反思解释事件，经验沉淀规则。**
+
+<p align="center">
+  <img src="assets/marketing/03-card-three-artifacts.png" alt="HANDOFF 保存进度，REFLECTION 解释错误，LESSONS 沉淀可复用方法" width="720">
+</p>
 
 ## 快速开始
 
@@ -72,6 +84,10 @@ Use $codex-task-closeout to complete a full closeout for this task.
 
 Resume 会把 HANDOFF 当成上次会话的快照：先重查相关文件、仓库或外部系统，标出冲突或过期主张，再继续。
 
+<p align="center">
+  <img src="assets/marketing/05-card-install-use.png" alt="安装 Skill、调用 codex-task-closeout、在新会话读取 HANDOFF" width="720">
+</p>
+
 ## 模式
 
 | 需求 | 模式 | 输出 |
@@ -85,6 +101,10 @@ Resume 会把 HANDOFF 当成上次会话的快照：先重查相关文件、仓�
 
 只运行用户请求的模式。一次 handoff 不会自动授权纠错复盘或长期记忆变更。
 
+<p align="center">
+  <img src="assets/marketing/04-card-modes-resume.png" alt="按需使用 checkpoint、handoff、reflect、learn 与 full-closeout，恢复前先核验" width="720">
+</p>
+
 ## 适用场景
 
 - **软件开发**：核对文件、仓库状态、测试、构建和部署回执。
@@ -94,6 +114,10 @@ Resume 会把 HANDOFF 当成上次会话的快照：先重查相关文件、仓�
 - **外部操作**：核对提交状态、回执、权限与审批。
 
 普通的短任务，如果不需要交接、反思或经验提炼，**不需要**使用这个 Skill。
+
+<p align="center">
+  <img src="assets/marketing/06-card-scenarios-safety.png" alt="适用于开发、写作、研究、知识库和外部操作，同时不虚构、不静默写记忆" width="720">
+</p>
 
 ## 工作流程
 

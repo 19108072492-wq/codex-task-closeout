@@ -11,11 +11,19 @@ Stop restarting long Codex tasks from scratch.
 
 `codex-task-closeout` is an open-source Codex Skill for keeping cross-day, interrupted, and context-heavy work resumable. It separates changing task state, correction analysis, and reusable lesson candidates instead of turning them into one increasingly unreliable summary.
 
+<p align="center">
+  <img src="assets/marketing/01-poster-long-task.png" alt="Codex Task Closeout: long tasks do not need to restart from scratch" width="720">
+</p>
+
 ## Why this exists
 
 Long tasks do not merely lose notes; they lose recoverable context. An earlier test can be mistaken for a current fact, a user-directed change can be mislabeled as an error, and temporary project detail can leak into durable guidance.
 
 This Skill checks the evidence that is currently available, then creates only the artifacts the request calls for. It does not pretend to see missing context or silently turn an ambiguous memory request into a persistent write.
+
+<p align="center">
+  <img src="assets/marketing/02-card-problem.png" alt="Why long tasks become chaotic: cross-day gaps, stale state, and repeated mistakes" width="720">
+</p>
 
 ## Before and after
 
@@ -34,6 +42,10 @@ This Skill checks the evidence that is currently available, then creates only th
 | [`LESSONS.md`](skills/codex-task-closeout/assets/LESSONS.template.md) | Deduplicated reusable rules and candidates | Temporary paths, one-off requests, and detailed incident narratives |
 
 **State stores facts. Reflection explains incidents. Lessons preserve reusable rules.**
+
+<p align="center">
+  <img src="assets/marketing/03-card-three-artifacts.png" alt="HANDOFF stores progress, REFLECTION explains mistakes, and LESSONS preserves reusable guidance" width="720">
+</p>
 
 ## Quick start
 
@@ -75,6 +87,10 @@ Use $codex-task-closeout to read HANDOFF.md, revalidate the current state, and c
 
 Resume treats a handoff as a previous-session snapshot: recheck relevant files, repository state, or external systems; identify conflicts and stale claims; then continue.
 
+<p align="center">
+  <img src="assets/marketing/05-card-install-use.png" alt="Install the Skill, invoke codex-task-closeout, then read HANDOFF in a new session" width="720">
+</p>
+
 ## Modes
 
 | Need | Mode | Output |
@@ -88,6 +104,10 @@ Resume treats a handoff as a previous-session snapshot: recheck relevant files, 
 
 Run only the requested mode. A handoff does not automatically authorize reflection or persistent-memory changes.
 
+<p align="center">
+  <img src="assets/marketing/04-card-modes-resume.png" alt="Choose checkpoint, handoff, reflect, learn, or full-closeout, then revalidate before resuming" width="720">
+</p>
+
 ## Where it fits
 
 - **Software:** files, repository state, tests, builds, and deployment receipts.
@@ -97,6 +117,10 @@ Run only the requested mode. A handoff does not automatically authorize reflecti
 - **External operations:** submission state, receipts, permissions, and approvals.
 
 For an ordinary short task with no handoff, reflection, or lesson need, this Skill is unnecessary.
+
+<p align="center">
+  <img src="assets/marketing/06-card-scenarios-safety.png" alt="The Skill applies to software, writing, research, knowledge bases, and external operations without fabricating state or silently writing memory" width="720">
+</p>
 
 ## How it works
 
