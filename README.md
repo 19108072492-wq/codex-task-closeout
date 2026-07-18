@@ -6,7 +6,7 @@
 >
 > Let a cross-day, interrupted, or context-heavy Codex task continue in a new session from current evidence—without mixing changing state, correction analysis, and reusable lessons into one summary.
 
-`codex-task-closeout` is an open-source Codex Skill. Its three clearly bounded Markdown artifacts preserve recoverable state, evidence-backed corrections, and deduplicated lesson candidates. Find the GitHub repository link in the Repository structure section below.
+`codex-task-closeout` is an open-source Codex Skill. Its three clearly bounded Markdown artifacts preserve recoverable state, evidence-backed corrections, and deduplicated lesson candidates. The Repository structure section below lists the included materials and navigation.
 
 <p align="center">
   <img src="assets/marketing/01-poster-long-task.png" alt="Codex Task Closeout: long tasks do not need to restart from scratch" width="720">
