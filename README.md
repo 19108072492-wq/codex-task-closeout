@@ -1,37 +1,45 @@
 # Codex Task Closeout
 
-让 Codex 长任务在跨天、换会话、上下文不足或被纠正之后，仍然能够可靠继续。
+[English](README.md) | [简体中文](README.zh-CN.md)
 
-它把三种不同寿命的信息分开保存：
+Stop restarting long Codex tasks from scratch.
 
-| 产物 | 回答的问题 | 不应该包含 |
-|---|---|---|
-| `HANDOFF.md` | 现在做到哪里，下一步是什么 | 事故复盘和通用经验 |
-| `REFLECTION.md` | 哪些地方被纠正，为什么发生 | 不断变化的项目状态 |
-| `LESSONS.md` | 哪些规则值得以后复用 | 临时路径和一次性要求 |
+[![License: MIT](https://img.shields.io/badge/License-MIT-0071e3.svg)](LICENSE)
+[![Codex Skill](https://img.shields.io/badge/Codex-Skill-1d1d1f.svg)](skills/codex-task-closeout/SKILL.md)
+[![Skill validation](https://img.shields.io/badge/validation-passed-2ea44f.svg)](tests/receipts/quick-validate.txt)
+[![Runtime dependencies](https://img.shields.io/badge/runtime%20dependencies-none-1d1d1f.svg)](skills/codex-task-closeout/SKILL.md)
 
-核心原则：**状态保存事实，反思解释事件，经验沉淀规则。**
+`codex-task-closeout` is an open-source Codex Skill for keeping cross-day, interrupted, and context-heavy work resumable. It separates changing task state, correction analysis, and reusable lesson candidates instead of turning them into one increasingly unreliable summary.
 
-## 为什么需要它
+## Why this exists
 
-长会话最常见的问题不是“忘记总结”，而是把不同信息混在一起：旧测试结果被当成当前事实、用户改需求被算成 AI 犯错、项目临时状态进入长期记忆、下一次会话又盲目相信旧交接。
+Long tasks do not merely lose notes; they lose recoverable context. An earlier test can be mistaken for a current fact, a user-directed change can be mislabeled as an error, and temporary project detail can leak into durable guidance.
 
-这个 Skill 会先核验当前状态，再按边界生成所需产物。它不会自动写长期 Memory，也不会假装看到了已经丢失的上下文。
+This Skill checks the evidence that is currently available, then creates only the artifacts the request calls for. It does not pretend to see missing context or silently turn an ambiguous memory request into a persistent write.
 
-## 支持的模式
+## Before and after
 
-- `checkpoint`：阶段性保存进度。
-- `handoff`：准备跨会话交接。
-- `reflect`：分析有证据的纠正。
-- `learn`：整理和去重可复用经验。
-- `full-closeout`：依次核验、交接、反思和提炼经验。
-- Resume：读取 HANDOFF 后先重新核验，再继续任务。
+| One mixed summary | Layered closeout |
+| --- | --- |
+| “Tests passed; deploy tomorrow” can hide that the tests predate a later edit. | `HANDOFF.md` labels old evidence `Stale` and makes retesting the next action. |
+| A request to switch from PDF to HTML can be recorded as an agent failure. | Requirement changes remain separate from evidence-backed corrections. |
+| Temporary state, incident detail, and reusable advice accumulate in one document. | Current state, correction causes, and reusable rules have separate homes. |
 
-适用于开发、写作、研究、知识库整理和外部操作流程，不要求项目使用 Git。
+## Three artifacts, three lifetimes
 
-## 安装
+| Artifact | Purpose | Keep out |
+| --- | --- | --- |
+| [`HANDOFF.md`](skills/codex-task-closeout/assets/HANDOFF.template.md) | Current recoverable state and one concrete next action | Incident diagnosis and generalized lessons |
+| [`REFLECTION.md`](skills/codex-task-closeout/assets/REFLECTION.template.md) | Evidence-backed corrections and their causes | Changing project state |
+| [`LESSONS.md`](skills/codex-task-closeout/assets/LESSONS.template.md) | Deduplicated reusable rules and candidates | Temporary paths, one-off requests, and detailed incident narratives |
 
-下载或克隆本仓库后，在仓库根目录运行以下命令，将 `skills/codex-task-closeout` 复制到 Codex 的个人 Skill 目录：
+**State stores facts. Reflection explains incidents. Lessons preserve reusable rules.**
+
+## Quick start
+
+### 1. Install without overwriting an existing Skill
+
+Clone or download this repository, then run this from its root:
 
 ```bash
 SKILL_DEST="${CODEX_HOME:-$HOME/.codex}/skills/codex-task-closeout"
@@ -43,75 +51,123 @@ else
 fi
 ```
 
-如果目标目录已经存在，先比较两个版本，不要直接覆盖。安装后重启 Codex，或在下一个新会话中使用。
+If the destination exists, compare versions before replacing it. Restart Codex or begin a new session after installation.
 
-## 使用示例
+### 2. Choose the smallest useful request
 
-完整收尾：
+**Full closeout**
 
 ```text
 Use $codex-task-closeout to complete a full closeout for this task.
 ```
 
-只做交接：
+**Handoff only**
 
 ```text
-使用 $codex-task-closeout 为当前任务生成 HANDOFF.md，只保存当前状态和下一步，不做长期记忆更新。
+Use $codex-task-closeout to create HANDOFF.md for this task. Preserve only the current state and next action; do not update persistent memory.
 ```
 
-只做纠错复盘：
+**Safe resume**
 
 ```text
-使用 $codex-task-closeout 回顾当前可见会话中的明确纠正，区分信息不足、判断错误和需求变化。
+Use $codex-task-closeout to read HANDOFF.md, revalidate the current state, and continue from the first still-valid next action.
 ```
 
-恢复任务：
+Resume treats a handoff as a previous-session snapshot: recheck relevant files, repository state, or external systems; identify conflicts and stale claims; then continue.
+
+## Modes
+
+| Need | Mode | Output |
+| --- | --- | --- |
+| Save a milestone | `checkpoint` | Lightweight HANDOFF update |
+| Pause or switch sessions | `handoff` | Full HANDOFF snapshot |
+| Review explicit corrections | `reflect` | `REFLECTION.md` |
+| Gather reusable methods | `learn` | `LESSONS.md` candidates |
+| Finish a closeout | `full-closeout` | Verify, hand off, reflect, then learn |
+| Continue old work | Resume | Revalidate HANDOFF, then continue |
+
+Run only the requested mode. A handoff does not automatically authorize reflection or persistent-memory changes.
+
+## Where it fits
+
+- **Software:** files, repository state, tests, builds, and deployment receipts.
+- **Writing:** the latest draft, revision state, and delivery format.
+- **Research:** reviewed sources, evidence strength, and unresolved claims.
+- **Knowledge bases:** processed scope, destinations, links, and governance updates.
+- **External operations:** submission state, receipts, permissions, and approvals.
+
+For an ordinary short task with no handoff, reflection, or lesson need, this Skill is unnecessary.
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[Inspect current evidence] --> B[Classify: Verified / Inferred / Unverified / Stale]
+    B --> C[HANDOFF: state and next action]
+    B --> D[REFLECTION: supported corrections]
+    D --> E[LESSONS: deduplicated rules and candidates]
+    E --> F{Direct authorization + confirmed target + host support and permission?}
+    F -- Yes --> G[Persistent memory may be written]
+    F -- No --> H[Keep a proposal; do not persist]
+    C --> I[Resume: revalidate before continuing]
+```
+
+## Safety boundaries
+
+- A `HANDOFF` is historical context, not an eternal source of truth. Later changes can make tests, builds, deployments, and receipts stale.
+- Material claims are classified as `Verified`, `Inferred`, `Unverified`, or `Stale`, with checked and unchecked evidence made visible.
+- A correction requires visible context for the earlier action plus an explicit user correction, rejection, or redirection. Requirement changes are recorded separately.
+- The Skill does not copy secrets, credentials, private customer data, or unnecessary transcript text.
+- It resolves a destination before creating a new artifact and reads an existing artifact before updating it.
+- Persistent memory requires direct instruction or confirmation of a displayed proposal, a confirmed target, and supported host permission. Conditional or vague wording produces a proposal only.
+
+## Tested behavior
+
+The repository documents behavioral evaluations and fixtures—not a promise that every future model run will behave identically.
+
+- A five-agent [control evaluation](tests/baseline-analysis.md) observed recurring boundary and authorization failures without the Skill, while recording strengths that did not need extra guidance.
+- [Guided and isolated samples](tests/forward-analysis.md) and [four isolated task-type variations](tests/variation-analysis.md) exercise software, non-Git writing, research provenance, and scoped lesson governance. Contaminated runs are disclosed and excluded from scoring.
+- A genuinely writable [authorization fixture](tests/current-contract/analysis.md) allowed access to the exact test store; vague memory wording still resulted in no persistence, with matching controller-recorded before/after hashes.
+- [Acceptance fixtures](tests/acceptance/analysis.md) cover ambiguous destinations, read-before-update behavior, and resuming a stale HANDOFF. The [public-history sanitation note](tests/HISTORY_SANITIZATION.md) explains the privacy-safe release-history boundary and redacted invalid-run tombstones.
+- The [Skill Creator validation receipt](tests/receipts/quick-validate.txt) records a successful validation of the tested Skill tree.
+
+## Repository structure
 
 ```text
-使用 $codex-task-closeout 读取 HANDOFF.md，先重新核验当前状态，再从第一个仍然有效的下一步继续。
+.
+├── README.md                                  # This English page
+├── README.zh-CN.md                            # Simplified Chinese page
+├── docs/launch-post.zh-CN.md                  # Chinese launch article
+├── skills/codex-task-closeout/SKILL.md        # Skill behavior contract
+├── skills/codex-task-closeout/assets/         # Artifact templates
+├── tests/                                     # Behavioral evaluations and fixtures
+└── LICENSE                                    # MIT License
 ```
 
-## 安全边界
+Start here: [Chinese README](README.zh-CN.md) · [launch article](docs/launch-post.zh-CN.md) · [Skill](skills/codex-task-closeout/SKILL.md) · [tests](tests/) · [license](LICENSE)
 
-- HANDOFF 是上次会话的状态快照，不是永远正确的事实源。
-- 修改后的项目不能继续沿用修改前的测试结果。
-- 只有当前可见且有证据的内容才能进入纠错复盘。
-- 长期记忆必须获得当前请求的明确授权，并确认宿主环境支持。
-- 不保存密钥、凭据、客户隐私或无必要的聊天原文。
-- 已有相似经验时优先更新；无法确定是否重复或冲突时，保留候选并请求确认。
+## FAQ
 
-## 本地校验
+### Does it automatically write persistent memory?
 
-如果本机包含 Codex 的系统 Skill Creator，可运行：
+No. Vague or conditional language creates a proposal only. Persistence also requires direct authorization or proposal confirmation, a confirmed target, supported host capability, and permission.
 
-```bash
-python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-creator/scripts/quick_validate.py" skills/codex-task-closeout
-```
+### Can I use it without Git?
 
-行为测试及无 Skill 基线位于 [`tests`](tests)。
+Yes. The writing adapter checks the latest draft, revision state, and delivery format; Git is not a requirement.
 
----
+### Why not execute a HANDOFF directly?
 
-## English
+Because it is a snapshot. Files, tests, permissions, and external submission state may have changed. Revalidation finds the first action that is still valid.
 
-Codex Task Closeout keeps long, interrupted, cross-day, and context-heavy Codex tasks resumable without mixing volatile state, correction analysis, and durable lessons.
+### When should I skip it?
 
-It provides five modes: `checkpoint`, `handoff`, `reflect`, `learn`, and `full-closeout`. It also defines a safe resume path that revalidates HANDOFF before continuing. The Skill adapts to software, writing, research, knowledge-base, and external-operation tasks.
-
-After cloning or downloading the repository, copy `skills/codex-task-closeout` to `${CODEX_HOME:-$HOME/.codex}/skills/codex-task-closeout`, then restart Codex or use it in a new session.
-
-Example:
-
-```text
-Use $codex-task-closeout to verify the current state, write a HANDOFF, reflect on supported corrections, and propose reusable lessons without persisting memory.
-```
-
-Persistent memory is never written from an ambiguous request. Existing artifacts are read before update, stale evidence remains labeled, and the Skill follows the user's language.
+Skip it for ordinary short work that has no need for handoff, correction reflection, or reusable lessons.
 
 ## Contributing
 
-Keep the installed Skill dependency-free and platform-neutral. Add behavioral evidence for changes to artifact boundaries, verification rules, or memory governance. Avoid personal paths, host-specific assumptions, and speculative automation in the core Skill.
+Issues and contributions are welcome for unclear boundaries, weak evidence, or documentation that diverges from behavior. Keep the installed Skill platform-neutral and free of runtime dependencies. Changes to artifact boundaries, verification rules, or memory governance should include reviewable behavioral evidence.
 
 ## License
 
-MIT
+[MIT](LICENSE)
