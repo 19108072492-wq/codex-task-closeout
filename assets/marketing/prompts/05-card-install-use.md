@@ -1,6 +1,6 @@
 # `05-card-install-use.png` — raster generation prompt
 
-Generate one finished vertical raster image named **`05-card-install-use.png`**, at an exact **3:4** aspect ratio. Before generating, use **`01-poster-long-task.png`** as the direct visual reference for the same restrained light product-editorial style, type hierarchy, spacing rhythm, flat 28px file boxes, and relay-line treatment; do not copy any outside brand visual language.
+Generate one finished vertical raster image named **`05-card-install-use.png`**, in a **3:4 portrait composition**. Before generating, use **`01-poster-long-task.png`** as the direct visual reference for the same restrained light product-editorial style, type hierarchy, spacing rhythm, flat 28px file boxes, and relay-line treatment; do not copy any outside brand visual language.
 
 ## Shared visual system
 
