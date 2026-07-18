@@ -179,6 +179,11 @@ test -f "$SKILL_DEST/SKILL.md" && printf 'Installed: %s\n' "$SKILL_DEST"
 ```markdown
 # Correction Reflection
 
+> 边界：诊断有证据支持的纠正事件。不要保存不断变化的项目状态，也不要把规则直接提升为长期记忆。
+
+- Review scope: 上述可见的规划、实施、交接、恢复与完整收尾场景。
+- Missing or compacted context: 当前可见场景未提示缺失或压缩的上下文。
+
 ## Correction entries
 - 当前可见场景没有证据充分的纠正条目。
 

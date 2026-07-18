@@ -187,6 +187,11 @@ Here is a simplified example; the real content depends on visible evidence:
 ```markdown
 # Correction Reflection
 
+> Boundary: Diagnose evidence-backed correction events. Do not store changing project state or promote rules directly into long-term memory.
+
+- Review scope: The visible plan, implementation, handoff, resume, and full-closeout scenario above.
+- Missing or compacted context: None indicated in the visible scenario.
+
 ## Correction entries
 - No evidence-backed correction entries are supported by the visible scenario.
 

@@ -320,9 +320,10 @@ Expected: exit code 0; install, invocation, artifacts, and image targets are pre
 path_sep='/'
 users_segment='Users'
 volumes_segment='Volumes'
-path_component='[^/[:space:]]+'
-user_path_pattern="${path_sep}${users_segment}${path_sep}${path_component}${path_sep}"
-volume_path_pattern="${path_sep}${volumes_segment}${path_sep}${path_component}${path_sep}"
+user_path_component='[^/[:space:]]+'
+volume_path_component='[^/]+'
+user_path_pattern="${path_sep}${users_segment}${path_sep}${user_path_component}${path_sep}"
+volume_path_pattern="${path_sep}${volumes_segment}${path_sep}${volume_path_component}${path_sep}"
 rollout_root='rollout_''summaries'
 generated_image_root='generated_''images'
 github_token_prefix='gh''o_'
@@ -335,8 +336,8 @@ private_pattern="(${user_path_pattern}|${volume_path_pattern}|${rollout_pattern}
 private_hits=$(rg -n "$private_pattern" README.md README.zh-CN.md docs/superpowers/specs docs/superpowers/plans | rg -v '^[^:]+:[0-9]+:(private_hits=.*)?rg -n ' || true)
 test -z "$private_hits"
 
-sentinel_user_path="${path_sep}${users_segment}${path_sep}sentinel-user${path_sep}file"
-sentinel_volume_path="${path_sep}${volumes_segment}${path_sep}sentinel-volume${path_sep}file"
+sentinel_user_path="${path_sep}${users_segment}${path_sep}other${path_sep}project"
+sentinel_volume_path="${path_sep}${volumes_segment}${path_sep}sentinel volume${path_sep}project"
 sentinel_rollout="${rollout_root}${path_sep}sentinel.jsonl"
 sentinel_generated_image="${generated_image_root}${path_sep}sentinel.png"
 sentinel_github_token="${github_token_prefix}Sentinel123"
