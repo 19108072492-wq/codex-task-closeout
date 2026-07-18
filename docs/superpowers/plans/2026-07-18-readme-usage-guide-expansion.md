@@ -318,22 +318,34 @@ Expected: exit code 0; install, invocation, artifacts, and image targets are pre
 
 ```bash
 path_sep='/'
-users_root="${path_sep}Users${path_sep}"
-user_name='xiaosi'
-volumes_root="${path_sep}Volumes${path_sep}"
-volume_name='小四'
-local_user_path="${users_root}${user_name}${path_sep}"
-local_volume_path="${volumes_root}${volume_name}${path_sep}"
-rollout_pattern='rollout_''summaries/'
-generated_image_pattern='generated_''images'
-github_token_pattern='gho_''[A-Za-z0-9]+'
-openai_token_pattern='sk-''[A-Za-z0-9]{20,}'
-private_pattern="(${local_user_path}|${local_volume_path}|${rollout_pattern}|${generated_image_pattern}|${github_token_pattern}|${openai_token_pattern})"
-private_hits=$(rg -n "$private_pattern" README.md README.zh-CN.md docs/superpowers/specs docs/superpowers/plans | rg -v '^[^:]+:[0-9]+:private_hits=.*rg -n' || true)
+users_segment='Users'
+volumes_segment='Volumes'
+path_component='[^/[:space:]]+'
+user_path_pattern="${path_sep}${users_segment}${path_sep}${path_component}${path_sep}"
+volume_path_pattern="${path_sep}${volumes_segment}${path_sep}${path_component}${path_sep}"
+rollout_root='rollout_''summaries'
+generated_image_root='generated_''images'
+github_token_prefix='gh''o_'
+openai_token_prefix='s''k-'
+rollout_pattern="${rollout_root}${path_sep}"
+generated_image_pattern="${generated_image_root}"
+github_token_pattern="${github_token_prefix}[A-Za-z0-9]+"
+openai_token_pattern="${openai_token_prefix}[A-Za-z0-9]{20,}"
+private_pattern="(${user_path_pattern}|${volume_path_pattern}|${rollout_pattern}|${generated_image_pattern}|${github_token_pattern}|${openai_token_pattern})"
+private_hits=$(rg -n "$private_pattern" README.md README.zh-CN.md docs/superpowers/specs docs/superpowers/plans | rg -v '^[^:]+:[0-9]+:(private_hits=.*)?rg -n ' || true)
 test -z "$private_hits"
+
+sentinel_user_path="${path_sep}${users_segment}${path_sep}sentinel-user${path_sep}file"
+sentinel_volume_path="${path_sep}${volumes_segment}${path_sep}sentinel-volume${path_sep}file"
+sentinel_rollout="${rollout_root}${path_sep}sentinel.jsonl"
+sentinel_generated_image="${generated_image_root}${path_sep}sentinel.png"
+sentinel_github_token="${github_token_prefix}Sentinel123"
+sentinel_openai_token="${openai_token_prefix}Abcdefghijklmnopqrst"
+sentinel_match_count=$(printf '%s\n' "$sentinel_user_path" "$sentinel_volume_path" "$sentinel_rollout" "$sentinel_generated_image" "$sentinel_github_token" "$sentinel_openai_token" | rg -c "$private_pattern")
+test "$sentinel_match_count" -eq 6
 ```
 
-Expected: exit code 0 and no output.
+Expected: exit code 0, no private-material output, and six positive sentinel matches.
 
 - [ ] **Step 4: Request independent read-only review**
 

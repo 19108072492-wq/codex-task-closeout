@@ -187,11 +187,14 @@ Here is a simplified example; the real content depends on visible evidence:
 ```markdown
 # Correction Reflection
 
-## No supported correction found
-- The visible scenario does not show both an earlier Codex action and an explicit user correction, so no correction entry is invented.
+## Correction entries
+- No evidence-backed correction entries are supported by the visible scenario.
 
 ## Requirement changes, not errors
 - The final deliverable format changed from PDF to HTML.
+
+## No supported correction found
+- The visible scenario does not show both an earlier Codex action and an explicit user correction, so no correction entry is invented.
 ```
 
 ```markdown
