@@ -71,7 +71,7 @@ Stop restarting long Codex tasks from scratch.
 ## Three artifacts
 - HANDOFF.md: current recoverable state and one next action.
 - REFLECTION.md: evidence-backed corrections and their causes.
-- LESSONS.md: deduplicated reusable rules and candidates.
+- LESSONS.md: reusable rules and candidates checked for duplicates.
 
 ## Safety
 - Revalidate stale HANDOFF claims.

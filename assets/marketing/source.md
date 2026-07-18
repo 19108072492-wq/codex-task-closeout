@@ -10,7 +10,7 @@ Long, cross-day, or context-heavy Codex tasks can lose recoverable context: a ne
 ## Three artifacts
 - HANDOFF.md: current recoverable state and one next action.
 - REFLECTION.md: evidence-backed corrections and their causes.
-- LESSONS.md: deduplicated reusable rules and candidates.
+- LESSONS.md: reusable rules and candidates checked for duplicates.
 
 ## Modes and safe resume
 - checkpoint: save a lightweight milestone.

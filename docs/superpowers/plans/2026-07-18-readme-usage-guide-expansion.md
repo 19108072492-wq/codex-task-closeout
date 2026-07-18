@@ -258,10 +258,24 @@ for readme_file in README.md README.zh-CN.md; do
     test "$(rg -c "assets/marketing/${n}-[^\" ]+\\.png" "$readme_file")" -eq 1
   done
 done
-test "$(rg -c '^## ' README.md)" -eq "$(rg -c '^## ' README.zh-CN.md)"
+extract_top_level_h2() {
+  awk '
+    /^```/ { in_fence = !in_fence; next }
+    !in_fence && /^## / { print substr($0, 4) }
+  ' "$1"
+}
+english_h2=$(extract_top_level_h2 README.md)
+chinese_h2=$(extract_top_level_h2 README.zh-CN.md)
+test "$(printf '%s\n' "$english_h2" | wc -l | tr -d ' ')" -eq "$(printf '%s\n' "$chinese_h2" | wc -l | tr -d ' ')"
+english_faq_position=$(printf '%s\n' "$english_h2" | rg -n '^FAQ$' | cut -d: -f1)
+english_repository_position=$(printf '%s\n' "$english_h2" | rg -n '^Repository structure$' | cut -d: -f1)
+chinese_faq_position=$(printf '%s\n' "$chinese_h2" | rg -n '^常见问题$' | cut -d: -f1)
+chinese_repository_position=$(printf '%s\n' "$chinese_h2" | rg -n '^仓库结构$' | cut -d: -f1)
+test "$english_faq_position" -lt "$english_repository_position"
+test "$chinese_faq_position" -lt "$chinese_repository_position"
 ```
 
-Expected: exit code 0; six images per page; equal top-level section counts.
+Expected: exit code 0; six images per page; equal fence-aware top-level section counts; FAQ precedes Repository structure in both languages.
 
 - [ ] **Step 7: Commit the English guide**
 

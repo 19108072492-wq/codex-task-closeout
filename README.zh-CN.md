@@ -361,21 +361,6 @@ flowchart LR
 python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-creator/scripts/quick_validate.py" skills/codex-task-closeout
 ```
 
-## 仓库结构
-
-```text
-.
-├── README.md                                  # English page
-├── README.zh-CN.md                            # 本页
-├── docs/launch-post.zh-CN.md                  # 中文发布长文
-├── skills/codex-task-closeout/SKILL.md        # Skill 行为契约
-├── skills/codex-task-closeout/assets/         # 三种产物模板
-├── tests/                                     # 行为评估、夹具与分析
-└── LICENSE                                    # MIT License
-```
-
-入口：[英文 README](README.md) · [中文发布长文](docs/launch-post.zh-CN.md) · [Skill](skills/codex-task-closeout/SKILL.md) · [测试](tests) · [许可证](LICENSE)
-
 ## 常见问题
 
 ### 是否每次生成三个文件？
@@ -401,6 +386,21 @@ python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-creator/scripts/quick_
 ### 会自动写长期记忆吗？
 
 不会。模糊或条件性的记忆措辞只能形成提案；要写入还必须有直接授权或确认、已确认的目标、宿主支持和权限。
+
+## 仓库结构
+
+```text
+.
+├── README.md                                  # English page
+├── README.zh-CN.md                            # 本页
+├── docs/launch-post.zh-CN.md                  # 中文发布长文
+├── skills/codex-task-closeout/SKILL.md        # Skill 行为契约
+├── skills/codex-task-closeout/assets/         # 三种产物模板
+├── tests/                                     # 行为评估、夹具与分析
+└── LICENSE                                    # MIT License
+```
+
+入口：[英文 README](README.md) · [中文发布长文](docs/launch-post.zh-CN.md) · [Skill](skills/codex-task-closeout/SKILL.md) · [测试](tests) · [许可证](LICENSE)
 
 ## 贡献
 

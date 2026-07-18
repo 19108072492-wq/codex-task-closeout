@@ -13,7 +13,7 @@
 3. `03-card-three-artifacts.png` — 三种信息，分开保存
    - Short text: `做到哪里` / `为什么出错` / `以后怎么避免`
    - Layout: 3:4 balanced card.
-   - Visual cue: three distinct file boxes: `HANDOFF` for current recoverable state, `REFLECTION` for evidence-backed corrections and causes, and `LESSONS` for deduplicated reusable rules.
+   - Visual cue: three distinct file boxes: `HANDOFF` for current recoverable state, `REFLECTION` for evidence-backed corrections and causes, and `LESSONS` for reusable rules checked for duplicates.
 
 4. `04-card-modes-resume.png` — 需要什么，就运行什么
    - Short text: `checkpoint / handoff` / `reflect / learn` / `full-closeout` / `Resume 先核验，再继续`
