@@ -105,7 +105,7 @@ flowchart LR
     A[Inspect current evidence] --> B[Classify: Verified / Inferred / Unverified / Stale]
     B --> C[HANDOFF: state and next action]
     B --> D[REFLECTION: supported corrections]
-    D --> E[LESSONS: deduplicated rules and candidates]
+    B --> E[LESSONS: deduplicated rules and candidates]
     E --> F{Direct authorization + confirmed target + host support and permission?}
     F -- Yes --> G[Persistent memory may be written]
     F -- No --> H[Keep a proposal; do not persist]

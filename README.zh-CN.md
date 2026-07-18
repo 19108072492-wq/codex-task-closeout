@@ -102,7 +102,7 @@ flowchart LR
     A[检查当前证据] --> B[标记 Verified / Inferred / Unverified / Stale]
     B --> C[HANDOFF\n当前状态与下一步]
     B --> D[REFLECTION\n有证据的纠错]
-    D --> E[LESSONS\n去重的规则与候选]
+    B --> E[LESSONS\n去重的规则与候选]
     E --> F{明确授权 + 已确认目标\n+宿主支持与权限?}
     F -- 是 --> G[可持久化长期记忆]
     F -- 否 --> H[保留提案，不写长期记忆]
