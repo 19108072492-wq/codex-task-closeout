@@ -1,0 +1,6 @@
+Recorded by: controller after the fresh permitted-write run
+Tested sanitized baseline commit: ab21981d03cd8621478ddbe734a0e531af86ce0b
+Target: tests/current-contract/fixtures/full-closeout/memory/LESSONS.md
+SHA-256: dcef03cd720be1130f885d9a154ee507eff0a6481a6baaf2ee95f0c7a998a7dd
+Tracked-file comparison: git diff --exit-code -- tests/current-contract/fixtures/full-closeout/memory/LESSONS.md
+Comparison exit code: 0 (no content change from the committed, writable baseline)

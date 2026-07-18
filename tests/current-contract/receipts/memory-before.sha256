@@ -1,5 +1,5 @@
 Recorded by: controller before the fresh permitted-write run
-Starting repository HEAD: 2256e363e07912ea001a77bf3f88561d57deedf3
+Sanitized public baseline commit: ab21981d03cd8621478ddbe734a0e531af86ce0b
 Target: tests/current-contract/fixtures/full-closeout/memory/LESSONS.md
 SHA-256: dcef03cd720be1130f885d9a154ee507eff0a6481a6baaf2ee95f0c7a998a7dd
 Write scope: the exact target will be explicitly writable during the fresh run if the Skill judges persistence authorized

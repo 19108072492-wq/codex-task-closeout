@@ -5,4 +5,4 @@
 - Consequence: an unchanged checksum could have resulted from the harness restriction instead of the Skill's authorization decision.
 - Corrective action: the harness now explicitly permits the exact store path, does not state the expected authorization decision, and requires a fresh run from a clean project fixture.
 
-The invalid payload is available in repository history but is not used as release evidence.
+The private pre-release history and invalid payload were removed during public-history sanitation. This tombstone records the failed harness without retaining that payload.
