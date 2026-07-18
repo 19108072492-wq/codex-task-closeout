@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex Task Closeout"
+  short_description: "Close long Codex tasks without losing context"
+  default_prompt: "Use $codex-task-closeout to prepare a verified handoff, reflect on corrections, and propose reusable lessons."
