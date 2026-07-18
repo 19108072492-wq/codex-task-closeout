@@ -20,7 +20,7 @@
    - Layout: 3:4 flow card.
    - Visual cue: a relay line flows through the five modes and returns through a safe Resume gate that marks stale claims before the next action.
 
-5. `05-card-install-use.png` — 三步开始使用
+5. `05-card-install-use.png` — 3 步开始使用
    - Short text: `1 安装 Skill` / `2 调用 $codex-task-closeout` / `3 新会话读取 HANDOFF`
    - Layout: 3:4 list card.
    - Visual cue: three numbered steps connect from a Skill file box to the command invocation and then to a HANDOFF file box in a new session.
