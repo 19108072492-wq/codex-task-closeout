@@ -1,7 +1,7 @@
 # Six-Image Outline
 
 1. `01-poster-long-task.png` — 长任务，不必每次从头开始
-   - Short text: `OPEN-SOURCE CODEX SKILL` / `交接状态 · 复盘纠错 · 沉淀经验` / `github.com/19108072492-wq/codex-task-closeout`
+   - Short text: `OPEN-SOURCE CODEX SKILL` / `交接状态 · 复盘纠错 · 沉淀经验` / `github.com/xiaosi-1/codex-task-closeout`
    - Layout: sparse 3:4 main poster.
    - Visual cue: three file boxes labelled `HANDOFF`, `REFLECTION`, and `LESSONS` arranged along a relay line; the title is the visual focus.
 

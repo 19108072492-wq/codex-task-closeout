@@ -67,7 +67,7 @@ cd codex-task-closeout
 Retain the existing `SKILL_DEST` copy guard. Follow it with:
 
 ```bash
-test -f "$SKILL_DEST/SKILL.md" && printf 'Installed: %s\n' "$SKILL_DEST"
+test -f "$SKILL_DEST/SKILL.md" && printf 'Skill present: %s\n' "$SKILL_DEST"
 ```
 
 Explain that an existing destination is not overwritten, and that the user should compare versions before replacing it. Tell the reader to restart Codex or open a new session and explicitly invoke `$codex-task-closeout`. Place `05-card-install-use.png` after the steps.

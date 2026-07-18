@@ -13,7 +13,7 @@ Render these strings exactly, with no substitutions, translations, line addition
 1. Top micro-label: `OPEN-SOURCE CODEX SKILL`
 2. Main title: `长任务，不必每次从头开始`
 3. Bottom value line: `交接状态 · 复盘纠错 · 沉淀经验`
-4. Bottom repository line: `github.com/19108072492-wq/codex-task-closeout`
+4. Bottom repository line: `github.com/xiaosi-1/codex-task-closeout`
 5. File-box labels: `HANDOFF`, `REFLECTION`, `LESSONS`
 
 ## Composition and type hierarchy

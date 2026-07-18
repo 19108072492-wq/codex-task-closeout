@@ -114,7 +114,7 @@ assets/marketing/
 - 主标题：`长任务，不必每次从头开始`
 - 中部：三个文件盒沿接力线排列
 - 底部价值句：`交接状态 · 复盘纠错 · 沉淀经验`
-- 行动入口：`github.com/19108072492-wq/codex-task-closeout`
+- 行动入口：`github.com/xiaosi-1/codex-task-closeout`
 
 文字保持最少，优先确保主标题和仓库入口清晰可读。
 

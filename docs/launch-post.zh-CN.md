@@ -105,6 +105,6 @@ Use $codex-task-closeout to complete a full closeout for this task.
 
 ## 开源地址与贡献方式
 
-GitHub 项目地址：[github.com/19108072492-wq/codex-task-closeout](https://github.com/19108072492-wq/codex-task-closeout)。完整的 Skill、模板和测试材料都在仓库中。
+GitHub 项目地址：[github.com/xiaosi-1/codex-task-closeout](https://github.com/xiaosi-1/codex-task-closeout)。完整的 Skill、模板和测试材料都在仓库中。
 
 如果它解决了你的跨天任务交接问题，欢迎给项目一个 Star；如果你发现边界不清、测试缺口或文案与行为不一致，欢迎提交 Issue。贡献时请保持核心 Skill 无运行时依赖、平台中立，并为产物边界、核验规则或记忆治理的变化补充可审阅的行为证据。

@@ -6,7 +6,7 @@
 >
 > Let a cross-day, interrupted, or context-heavy Codex task continue in a new session from current evidence—without mixing changing state, correction analysis, and reusable lessons into one summary.
 
-`codex-task-closeout` is an open-source Codex Skill. Its three clearly bounded Markdown artifacts preserve recoverable state, evidence-backed corrections, and deduplicated lesson candidates. The Repository structure section below lists the included materials and navigation.
+`codex-task-closeout` is an open-source Codex Skill. Its three clearly bounded Markdown artifacts preserve recoverable state, evidence-backed corrections, and deduplication-checked lesson candidates. The Repository structure section below lists the included materials and navigation.
 
 <p align="center">
   <img src="assets/marketing/01-poster-long-task.png" alt="Codex Task Closeout: long tasks do not need to restart from scratch" width="720">
@@ -43,7 +43,7 @@ The cards show why a single summary becomes unreliable and how three separate ar
 |---|---|---|
 | [`HANDOFF.md`](skills/codex-task-closeout/assets/HANDOFF.template.md) | Current recoverable state and one concrete next action | Incident diagnosis and generalized lessons |
 | [`REFLECTION.md`](skills/codex-task-closeout/assets/REFLECTION.template.md) | Evidence-backed explicit corrections and their causes | Changing project state |
-| [`LESSONS.md`](skills/codex-task-closeout/assets/LESSONS.template.md) | Deduplicated reusable rules and candidates | Temporary paths, one-off requests, and detailed incident narratives |
+| [`LESSONS.md`](skills/codex-task-closeout/assets/LESSONS.template.md) | Reusable rules and candidates checked for duplicates | Temporary paths, one-off requests, and detailed incident narratives |
 
 State stores facts. Reflection explains incidents. Lessons preserve reusable rules.
 
@@ -71,7 +71,7 @@ fi
 Verify that the destination contains the Skill:
 
 ```bash
-test -f "$SKILL_DEST/SKILL.md" && printf 'Installed: %s\n' "$SKILL_DEST"
+test -f "$SKILL_DEST/SKILL.md" && printf 'Skill present: %s\n' "$SKILL_DEST"
 ```
 
 An existing destination is never overwritten. Compare versions before deciding whether to replace it. When installation is complete, restart Codex or open a new session, then invoke `$codex-task-closeout` explicitly.
@@ -189,8 +189,8 @@ Here is a simplified example; the real content depends on visible evidence:
 
 > Boundary: Diagnose evidence-backed correction events. Do not store changing project state or promote rules directly into long-term memory.
 
-- Review scope: The visible plan, implementation, handoff, resume, and full-closeout scenario above.
-- Missing or compacted context: None indicated in the visible scenario.
+- Review scope: The client-portal facts and full-closeout prompt shown above.
+- Missing or compacted context: No transcript showing an earlier Codex action plus an explicit user correction is available.
 
 ## Correction entries
 - No evidence-backed correction entries are supported by the visible scenario.
@@ -294,17 +294,24 @@ See the complete fields in the official [HANDOFF template](skills/codex-task-clo
 ### REFLECTION: separate causes from requirement changes
 
 ```markdown
-### Correction: tests were not rerun after a change
-- Explicit correction evidence: the user explicitly requested revalidation.
-- Cause category: missing verification
+# Correction Reflection
+
+- Review scope: This abbreviated artifact-shape example only.
+- Missing or compacted context: No transcript showing an earlier Codex action plus an explicit user correction is available.
+
+## Correction entries
+- No evidence-backed correction entries are supported.
 
 ## Requirement changes, not errors
-- The final deliverable format changed from PDF to HTML.
+- None shown.
+
+## No supported correction found
+- This example does not show both an earlier Codex action and an explicit user correction, so no correction entry is invented.
 ```
 
-`Cause category` uses the fixed categories in the template. When no visible explicit correction evidence exists, state that no supported correction was found instead of inventing a cause.
+When no visible explicit correction evidence exists, state that no supported correction was found instead of inventing a cause.
 
-### LESSONS: candidates must be verifiable and deduplicated
+### LESSONS: candidates must be verifiable and checked for duplicates
 
 ```markdown
 ### Judge asynchronous operations by their final receipt
@@ -331,7 +338,7 @@ flowchart LR
     A[Inspect current evidence] --> B[Classify: Verified / Inferred / Unverified / Stale]
     B --> C[HANDOFF\nCurrent state and next action]
     B --> D[REFLECTION\nEvidence-backed corrections]
-    B --> E[LESSONS\nDeduplicated rules and candidates]
+    B --> E[LESSONS\nDeduplication-checked rules and candidates]
     E --> F{Direct authorization + confirmed target\n+host support and permission?}
     F -- Yes --> G[Persistent memory may be written]
     F -- No --> H[Keep a proposal; do not persist]

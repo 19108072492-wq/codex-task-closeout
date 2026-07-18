@@ -41,4 +41,4 @@ Long, cross-day, or context-heavy Codex tasks can lose recoverable context: a ne
 - A correction requires both visible context for the earlier action and an explicit user correction, rejection, or redirection.
 
 ## Repository
-github.com/19108072492-wq/codex-task-closeout
+github.com/xiaosi-1/codex-task-closeout

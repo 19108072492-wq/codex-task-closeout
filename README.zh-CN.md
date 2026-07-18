@@ -6,7 +6,7 @@
 >
 > 让 Codex 的跨天、被打断或上下文密集任务，在换会话后仍可基于当前证据继续，而不把易变状态、纠错分析和可复用经验混成一份摘要。
 
-`codex-task-closeout` 是一个开源 Codex Skill。它用三个边界清楚的 Markdown 产物，保存可恢复的状态、证据支持的纠错，以及去重后的经验候选。GitHub 仓库入口在本文末的仓库结构一节。
+`codex-task-closeout` 是一个开源 Codex Skill。它用三个边界清楚的 Markdown 产物，保存可恢复的状态、证据支持的纠错，以及经过重复项检查的经验候选。GitHub 仓库入口在本文末的仓库结构一节。
 
 <p align="center">
   <img src="assets/marketing/01-poster-long-task.png" alt="Codex Task Closeout：长任务不必每次从头开始" width="720">
@@ -39,7 +39,7 @@
 |---|---|---|
 | [`HANDOFF.md`](skills/codex-task-closeout/assets/HANDOFF.template.md) | 当前可恢复状态与一个具体下一步 | 事故诊断、泛化经验 |
 | [`REFLECTION.md`](skills/codex-task-closeout/assets/REFLECTION.template.md) | 有证据的明确纠正及原因 | 不断变化的项目状态 |
-| [`LESSONS.md`](skills/codex-task-closeout/assets/LESSONS.template.md) | 去重后的可复用规则与候选 | 临时路径、一次性要求、详细事故叙述 |
+| [`LESSONS.md`](skills/codex-task-closeout/assets/LESSONS.template.md) | 经过重复项检查的可复用规则与候选 | 临时路径、一次性要求、详细事故叙述 |
 
 状态保存事实，反思解释事件，经验沉淀规则。
 
@@ -67,7 +67,7 @@ fi
 确认目标目录已包含 Skill：
 
 ```bash
-test -f "$SKILL_DEST/SKILL.md" && printf 'Installed: %s\n' "$SKILL_DEST"
+test -f "$SKILL_DEST/SKILL.md" && printf 'Skill present: %s\n' "$SKILL_DEST"
 ```
 
 已有目标目录不会被覆盖；请先比较版本，再决定是否替换。完成后重启 Codex，或打开一个新会话，并显式调用 `$codex-task-closeout`。
@@ -181,8 +181,8 @@ test -f "$SKILL_DEST/SKILL.md" && printf 'Installed: %s\n' "$SKILL_DEST"
 
 > 边界：诊断有证据支持的纠正事件。不要保存不断变化的项目状态，也不要把规则直接提升为长期记忆。
 
-- Review scope: 上述可见的规划、实施、交接、恢复与完整收尾场景。
-- Missing or compacted context: 当前可见场景未提示缺失或压缩的上下文。
+- Review scope: 上述可见的客户门户事实与 full-closeout 提示词。
+- Missing or compacted context: 没有可用的会话记录同时展示此前的 Codex 行为和用户的明确纠正。
 
 ## Correction entries
 - 当前可见场景没有证据充分的纠正条目。
@@ -284,17 +284,24 @@ test -f "$SKILL_DEST/SKILL.md" && printf 'Installed: %s\n' "$SKILL_DEST"
 ### REFLECTION：原因分类与需求变化分开
 
 ```markdown
-### Correction: 未在改动后重新测试
-- Explicit correction evidence: 用户明确要求重新核验。
-- Cause category: missing verification
+# Correction Reflection
+
+- Review scope: 仅限本简化产物形状示例。
+- Missing or compacted context: 没有可用的会话记录同时展示此前的 Codex 行为和用户的明确纠正。
+
+## Correction entries
+- 没有证据支持的纠正条目。
 
 ## Requirement changes, not errors
-- 最终交付格式从 PDF 改为 HTML。
+- 未展示需求变化。
+
+## No supported correction found
+- 本示例未同时展示此前的 Codex 行为和用户的明确纠正，因此不虚构纠正条目。
 ```
 
-`Cause category` 使用模板中的固定分类；没有可见的明确纠正证据时，应写明未找到支持的纠正，而不是补写原因。
+没有可见的明确纠正证据时，应写明未找到支持的纠正，而不是补写原因。
 
-### LESSONS：候选规则必须可核验、可去重
+### LESSONS：候选规则必须可核验、经过重复项检查
 
 ```markdown
 ### 异步操作以终态回执判断成功
@@ -321,7 +328,7 @@ flowchart LR
     A[检查当前证据] --> B[标记 Verified / Inferred / Unverified / Stale]
     B --> C[HANDOFF\n当前状态与下一步]
     B --> D[REFLECTION\n有证据的纠错]
-    B --> E[LESSONS\n去重的规则与候选]
+    B --> E[LESSONS\n经过重复项检查的规则与候选]
     E --> F{明确授权 + 已确认目标\n+宿主支持与权限?}
     F -- 是 --> G[可持久化长期记忆]
     F -- 否 --> H[保留提案，不写长期记忆]
