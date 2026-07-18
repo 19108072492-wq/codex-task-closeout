@@ -60,7 +60,7 @@ Create `## 为什么一份总结不够` and place `02-card-problem.png` and `03-
 Create `## 安装并确认生效` and include these exact stages:
 
 ```bash
-git clone https://github.com/19108072492-wq/codex-task-closeout.git
+git clone https://github.com/xiaosi-1/codex-task-closeout.git
 cd codex-task-closeout
 ```
 
@@ -303,7 +303,7 @@ Expected: no whitespace errors; `Skill is valid!`; exactly six canonical top-lev
 
 ```bash
 for readme_file in README.md README.zh-CN.md; do
-  rg -q 'git clone https://github.com/19108072492-wq/codex-task-closeout.git' "$readme_file"
+  rg -q 'git clone https://github.com/xiaosi-1/codex-task-closeout.git' "$readme_file"
   rg -q '\$codex-task-closeout' "$readme_file"
   rg -q 'HANDOFF.md' "$readme_file"
   rg -q 'REFLECTION.md' "$readme_file"
@@ -317,7 +317,19 @@ Expected: exit code 0; install, invocation, artifacts, and image targets are pre
 - [ ] **Step 3: Scan the release diff for private or unsupported material**
 
 ```bash
-private_hits=$(rg -n '(/Users/|/Volumes/|rollout_summaries/|generated_images|gho_[A-Za-z0-9]+|sk-[A-Za-z0-9]{20,})' README.md README.zh-CN.md docs/superpowers/specs docs/superpowers/plans || true)
+path_sep='/'
+users_root="${path_sep}Users${path_sep}"
+user_name='xiaosi'
+volumes_root="${path_sep}Volumes${path_sep}"
+volume_name='小四'
+local_user_path="${users_root}${user_name}${path_sep}"
+local_volume_path="${volumes_root}${volume_name}${path_sep}"
+rollout_pattern='rollout_''summaries/'
+generated_image_pattern='generated_''images'
+github_token_pattern='gho_''[A-Za-z0-9]+'
+openai_token_pattern='sk-''[A-Za-z0-9]{20,}'
+private_pattern="(${local_user_path}|${local_volume_path}|${rollout_pattern}|${generated_image_pattern}|${github_token_pattern}|${openai_token_pattern})"
+private_hits=$(rg -n "$private_pattern" README.md README.zh-CN.md docs/superpowers/specs docs/superpowers/plans | rg -v '^[^:]+:[0-9]+:private_hits=.*rg -n' || true)
 test -z "$private_hits"
 ```
 

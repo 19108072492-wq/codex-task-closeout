@@ -48,7 +48,7 @@
 在终端克隆仓库并进入其根目录：
 
 ```bash
-git clone https://github.com/19108072492-wq/codex-task-closeout.git
+git clone https://github.com/xiaosi-1/codex-task-closeout.git
 cd codex-task-closeout
 ```
 
@@ -178,6 +178,9 @@ test -f "$SKILL_DEST/SKILL.md" && printf 'Installed: %s\n' "$SKILL_DEST"
 
 ```markdown
 # Correction Reflection
+
+## No supported correction found
+- 当前可见场景未同时提供此前的 Codex 行为和用户的明确纠正，因此不虚构纠正条目。
 
 ## Requirement changes, not errors
 - 最终交付格式从 PDF 改为 HTML。

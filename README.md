@@ -52,7 +52,7 @@ State stores facts. Reflection explains incidents. Lessons preserve reusable rul
 Clone the repository and enter its root in a terminal:
 
 ```bash
-git clone https://github.com/19108072492-wq/codex-task-closeout.git
+git clone https://github.com/xiaosi-1/codex-task-closeout.git
 cd codex-task-closeout
 ```
 
@@ -186,6 +186,9 @@ Here is a simplified example; the real content depends on visible evidence:
 
 ```markdown
 # Correction Reflection
+
+## No supported correction found
+- The visible scenario does not show both an earlier Codex action and an explicit user correction, so no correction entry is invented.
 
 ## Requirement changes, not errors
 - The final deliverable format changed from PDF to HTML.
