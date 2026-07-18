@@ -8,7 +8,7 @@
 - Style: minimal product editorial
 - Layout: poster sparse; cards comparison, balanced, flow, and list
 - Palette: paper white, canvas gray, primary ink, electric blue, ember only for risk
-- Count: six images
+- Count: six images, all 3:4
 - Anchor: image 1 main poster
 - Visual symbol: three file boxes connected by a relay line
 - Text policy: one title and three to five short points per image
